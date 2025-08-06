@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{{title}}</title>
 
-  <!-- Pacifico font for “Library” -->
+  <!-- Pacifico for “Library” -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -23,7 +23,6 @@
         <span class="logo fancy-font">Library</span>
       </div>
 
-      <!-- Hamburger for mobile -->
       <div class="hamburger" id="hamburgerToggle">
         <span></span><span></span><span></span>
       </div>
@@ -42,9 +41,7 @@
           />
           <div class="avatar-menu" id="avatarMenu">
             <p class="menu-item email">{{user.username}}</p>
-            <form action="/logout" method="POST" class="menu-item">
-              <button type="submit" class="avatar-logout">Logout</button>
-            </form>
+            <button class="menu-item avatar-logout">Logout</button>
           </div>
         </div>
       </div>

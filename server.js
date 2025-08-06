@@ -1,12 +1,11 @@
 require("dotenv").config();
 const express = require("express");
-const session = require("express-session");
+const cookieParser = require("cookie-parser");
 const mongoose = require("mongoose");
 const path = require("path");
 
 const authRouter = require("./routes/auth");
 const booksRouter = require("./routes/books");
-const sessionTimeout = require("./utils/sessionTimeout");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,7 +19,7 @@ mongoose
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.error("MongoDB error:", err));
 
-// 2. View engine (Handlebars) with prototype access
+// 2. Handlebars setup
 const { engine } = require("express-handlebars");
 app.engine(
   "handlebars",
@@ -36,22 +35,20 @@ app.set("views", path.join(__dirname, "views"));
 
 // 3. Middleware
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie: { maxAge: 3 * 60 * 1000 }, // 3-minute idle timeout
-  })
-);
-app.use(sessionTimeout);
 
-// 4. Routes
+// 4. Root redirect
+app.get("/", (req, res) => {
+  res.redirect("/login");
+});
+
+// 5. Routes
 app.use("/", authRouter);
 app.use("/books", booksRouter);
 
-// 5. Start server
+// 6. Start
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

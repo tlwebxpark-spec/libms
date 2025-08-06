@@ -4,10 +4,15 @@
   {{#each books}}
     <li class="fade-in">
       <span>{{id}} – {{title}} by {{author}}</span>
-      <form action="/books/borrow" method="POST" style="margin:0">
-        <input type="hidden" name="bookId" value="{{id}}" />
-        <button type="submit" class="btn">Borrow</button>
-      </form>
+      <button class="btn borrow-btn" data-id="{{id}}">Borrow</button>
     </li>
   {{/each}}
 </ul>
+
+<script>
+  document.querySelectorAll('.borrow-btn').forEach(btn => {
+  btn.addEventListener('click', async () => { const id = btn.dataset.id; await
+  fetch('/books/borrow', { method: 'POST', headers: { 'Content-Type':
+  'application/json' }, body: JSON.stringify({ bookId: id }), credentials:
+  'include' }); location.reload(); }); });
+</script>

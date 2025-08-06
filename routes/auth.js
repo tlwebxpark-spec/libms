@@ -1,103 +1,74 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const Client = require("../models/Client");
+
 const router = express.Router();
+const JWT_SECRET = process.env.JWT_SECRET;
+const EXPIRES_IN = "3h";
 
-// 1. Redirect “/” to /login
-router.get("/", (req, res) => {
-  res.redirect("/login");
+// GET /login & /signup form
+router.get(["/login", "/signup"], (req, res) => {
+  const isSignup = req.path === "/signup";
+  res.render("login", { layout: "main", isSignup, error: null });
 });
 
-// 2. Show Login form
-router.get("/login", (req, res) => {
-  res.render("login", {
-    layout: "main",
-    user: req.session.user || null,
-    isSignup: false,
-    error: null,
-  });
-});
-
-// 3. Show Signup form
-router.get("/signup", (req, res) => {
-  res.render("login", {
-    layout: "main",
-    user: req.session.user || null,
-    isSignup: true,
-    error: null,
-  });
-});
-
-// 4. Handle Signup
+// POST /signup
 router.post("/signup", async (req, res) => {
   const { username, password } = req.body;
   try {
-    const exists = await Client.findOne({ username }).lean();
-    if (exists) {
-      return res.render("login", {
-        layout: "main",
-        user: null,
-        isSignup: true,
-        error: "User already exists",
-      });
+    if (await Client.findOne({ username })) {
+      return res.status(400).json({ message: "User exists" });
     }
     const hash = await bcrypt.hash(password, 10);
-    const newUser = new Client({
-      username,
-      password: hash,
-      IDBooksBorrowed: [],
+    const user = await new Client({ username, password: hash }).save();
+
+    const token = jwt.sign(
+      { id: user._id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: EXPIRES_IN }
+    );
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      maxAge: 3 * 60 * 60 * 1000,
     });
-    await newUser.save();
-    req.session.user = newUser.toObject();
-    res.redirect("/books/return");
-  } catch (err) {
-    res.render("login", {
-      layout: "main",
-      user: null,
-      isSignup: true,
-      error: "Signup error, please try again",
-    });
+    res.json({ token });
+  } catch {
+    res.status(500).json({ message: "Signup error" });
   }
 });
 
-// 5. Handle Login
+// POST /login
 router.post("/login", async (req, res) => {
   const { username, password } = req.body;
   try {
-    const user = await Client.findOne({ username }).lean();
-    if (!user) {
-      return res.render("login", {
-        layout: "main",
-        user: null,
-        isSignup: false,
-        error: "Invalid credentials",
-      });
+    const user = await Client.findOne({ username });
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      return res.status(400).json({ message: "Invalid credentials" });
     }
-    const ok = await bcrypt.compare(password, user.password);
-    if (!ok) {
-      return res.render("login", {
-        layout: "main",
-        user: null,
-        isSignup: false,
-        error: "Invalid credentials",
-      });
-    }
-    delete user.password;
-    req.session.user = user;
-    res.redirect("/books/return");
-  } catch (err) {
-    res.render("login", {
-      layout: "main",
-      user: null,
-      isSignup: false,
-      error: "Login error, please try again",
+    const token = jwt.sign(
+      { id: user._id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: EXPIRES_IN }
+    );
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      maxAge: 3 * 60 * 60 * 1000,
     });
+    res.json({ token });
+  } catch {
+    res.status(500).json({ message: "Login error" });
   }
 });
 
-// 6. Handle Logout
+// POST /logout
 router.post("/logout", (req, res) => {
-  req.session.destroy(() => res.redirect("/login"));
+  res.clearCookie("token");
+  res.json({ message: "Logged out" });
 });
 
 module.exports = router;

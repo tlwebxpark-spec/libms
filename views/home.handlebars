@@ -2,21 +2,27 @@
 
 <h2>Your Borrowed Books</h2>
 {{#if borrowed.length}}
-  <form action="/books/return" method="POST">
-    <ul class="book-list">
-      {{#each borrowed}}
-        <li class="slide-in">
-          <label>
-            <input type="checkbox" name="returnIds" value="{{id}}" />
-            {{id}}
-            -
-            {{title}}
-          </label>
-        </li>
-      {{/each}}
-    </ul>
-    <button type="submit" class="btn">Return Selected</button>
-  </form>
+  <ul class="book-list">
+    {{#each borrowed}}
+      <li class="slide-in">
+        <label>
+          <input type="checkbox" class="return-checkbox" value="{{id}}" />
+          {{id}}
+          –
+          {{title}}
+        </label>
+      </li>
+    {{/each}}
+  </ul>
+  <button id="returnBtn" class="btn">Return Selected</button>
 {{else}}
   <p class="no-books">You have no books borrowed.</p>
 {{/if}}
+
+<script>
+  document.getElementById('returnBtn')?.addEventListener('click', async () => {
+  const ids = Array.from(document.querySelectorAll('.return-checkbox:checked'))
+  .map(cb => cb.value); await fetch('/books/return', { method: 'POST', headers:
+  { 'Content-Type': 'application/json' }, body: JSON.stringify({ returnIds: ids
+  }), credentials: 'include' }); location.reload(); });
+</script>
