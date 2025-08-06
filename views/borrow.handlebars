@@ -1,0 +1,13 @@
+<h1>Available Books to Borrow</h1>
+
+<ul class="book-list">
+  {{#each books}}
+    <li class="fade-in">
+      <span>{{id}} – {{title}} by {{author}}</span>
+      <form action="/books/borrow" method="POST" style="margin:0">
+        <input type="hidden" name="bookId" value="{{id}}" />
+        <button type="submit" class="btn">Borrow</button>
+      </form>
+    </li>
+  {{/each}}
+</ul>

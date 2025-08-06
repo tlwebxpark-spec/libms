@@ -1,0 +1,22 @@
+<h1>Welcome, {{user.username}}</h1>
+
+<h2>Your Borrowed Books</h2>
+{{#if borrowed.length}}
+  <form action="/books/return" method="POST">
+    <ul class="book-list">
+      {{#each borrowed}}
+        <li class="slide-in">
+          <label>
+            <input type="checkbox" name="returnIds" value="{{id}}" />
+            {{id}}
+            -
+            {{title}}
+          </label>
+        </li>
+      {{/each}}
+    </ul>
+    <button type="submit" class="btn">Return Selected</button>
+  </form>
+{{else}}
+  <p class="no-books">You have no books borrowed.</p>
+{{/if}}

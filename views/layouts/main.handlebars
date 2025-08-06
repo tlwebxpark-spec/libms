@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+
+  <!-- Pacifico font for “Library” -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/navbar.js" defer></script>
+</head>
+<body>
+  {{#if user}}
+    <header class="navbar" id="navbar">
+      <div class="navbar-left">
+        <span class="logo fancy-font">Library</span>
+      </div>
+
+      <!-- Hamburger for mobile -->
+      <div class="hamburger" id="hamburgerToggle">
+        <span></span><span></span><span></span>
+      </div>
+
+      <nav class="navbar-center">
+        <a href="/books/return" class="{{#if activeHome}}active{{/if}}">Home</a>
+        <a href="/books/borrow" class="{{#if activeBorrow}}active{{/if}}">My Borrow</a>
+      </nav>
+
+      <div class="navbar-right">
+        <div class="avatar-container" id="avatarToggle">
+          <img
+            src="https://ui-avatars.com/api/?name={{user.username}}&background=BE6B63&color=fff"
+            alt="avatar"
+            class="avatar"
+          />
+          <div class="avatar-menu" id="avatarMenu">
+            <p class="menu-item email">{{user.username}}</p>
+            <form action="/logout" method="POST" class="menu-item">
+              <button type="submit" class="avatar-logout">Logout</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+  {{/if}}
+
+  <main class="container">
+    {{{body}}}
+  </main>
+</body>
+</html>

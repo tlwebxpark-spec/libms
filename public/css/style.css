@@ -1,0 +1,289 @@
+/* public/css/style.css */
+
+/* 1. Color tokens (your existing palette) */
+:root {
+  --color-bg: #f4e3d7;
+  --color-primary: #be6b63;
+  --color-primary-dark: #8c4b46;
+  --color-accent: #3f2042;
+  --color-text: #2e1b1b;
+  --color-nav-bg: rgba(248, 244, 239, 0.9);
+}
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: url("/assets/bg.jpg") center/cover no-repeat fixed;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--color-text);
+}
+
+/* Semi-transparent main container */
+.container {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: rgba(248, 244, 239, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* === Navbar === */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-nav-bg);
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar-left .logo {
+  font-size: 1.8rem;
+  color: var(--color-accent);
+}
+.fancy-font {
+  font-family: "Pacifico", cursive;
+}
+
+/* Hamburger icon */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  cursor: pointer;
+}
+.hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 1px;
+  transition: all 0.3s;
+}
+
+/* Center nav links */
+.navbar-center {
+  display: flex;
+  gap: 1rem;
+}
+.navbar-center a {
+  text-decoration: none;
+  color: var(--color-text);
+  position: relative;
+  transition: color 0.3s;
+}
+.navbar-center a:hover,
+.navbar-center a.active {
+  color: var(--color-primary);
+}
+.navbar-center a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 0;
+  background: var(--color-primary);
+  transition: width 0.3s;
+}
+.navbar-center a:hover::after,
+.navbar-center a.active::after {
+  width: 100%;
+}
+
+/* Avatar */
+.avatar-container {
+  position: relative;
+  cursor: pointer;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.avatar-container:hover .avatar {
+  transform: scale(1.1);
+}
+.avatar-menu {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  background: var(--color-bg);
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+.avatar-menu.show,
+.avatar-container:hover .avatar-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.avatar-menu .menu-item {
+  padding: 0.6rem 1rem;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+.avatar-menu .email {
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+}
+.avatar-logout {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 0;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.avatar-logout:hover {
+  color: var(--color-primary-dark);
+}
+
+/* === Buttons & Lists === */
+.btn {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.book-list {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.book-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+/* === Login/Signup Form === */
+.auth-page {
+  max-width: 400px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: rgba(248, 244, 239, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.auth-form input {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.auth-form button {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+.auth-form button:hover {
+  background: var(--color-primary-dark);
+}
+.switch-link {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.error {
+  color: #c62828;
+  margin-bottom: 1rem;
+}
+
+/* === No books message === */
+.no-books {
+  font-style: italic;
+  color: #666;
+  margin-top: 1rem;
+}
+
+/* === Responsive: show hamburger & toggle menu === */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+  .navbar-center {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 1rem;
+    background: var(--color-nav-bg);
+    display: none;
+  }
+  .navbar.open .navbar-center {
+    display: flex;
+  }
+  .navbar-center a {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+  /* Hamburger → X animation */
+  .navbar.open .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translateY(6px);
+  }
+  .navbar.open .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  .navbar.open .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-6px);
+  }
+}
